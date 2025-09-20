@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Falling Hearts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #FAEEE6;
+            overflow: hidden;
+        }
+
+        #content {
+            border: 1px solid transparent;
+            background-color: #FFC0CB;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            padding: 20px;
+            text-align: center;
+            z-index: 5;
+        }
+
+        #yesButton, #naurButton {
+            font-size: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            padding: 15px;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+        }
+        #yesButton { background-color: #4CAF50; color: white; }
+        #naurButton { background-color: #f44336; color: white; }
+        #naurButton:disabled {
+            background-color: #ddd;
+            color: #666;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        #yesButton:hover, #naurButton:hover {
+            box-shadow: 0 12px 20px rgba(0,0,0,0.24), 0 17px 50px rgba(0,0,0,0.19);
+        }
+
+        .heart {
+            position: absolute;
+            top: -100px;
+            pointer-events: none;
+            z-index: 2;
+            animation: fall linear forwards;
+        }
+
+        .heart img {
+            display: block;
+            width: 48px;
+            height: auto;
+            filter: drop-shadow(0 0 10px red) drop-shadow(0 0 20px pink);
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <h2 id="question">SORRY NA PO LOVE HAAA</h2>
+        <button id="yesButton">YES</button>
+        <button id="naurButton">NAUR</button>
+        <p id="message">SORRY SAKON NA PANG HAMBAL PO LOVEEE</p>
+    </div>
+
+    <script>
+        const naur = document.getElementById('naurButton');
+        const yes = document.getElementById('yesButton');
+        const message = document.getElementById('message');
+
+        // Random phrases for the NAUR button
+        const naurWords = ["NAUR", "indi gani", "tssk sabad", "ari sumbag", "ayaw ya", "ambot sa imo"];
+
+        let naurClickCount = 0;
+
+        naur.addEventListener('click', function() {
+            naurClickCount++;
+
+            // Change button text to a random word from the list
+            const randomWord = naurWords[Math.floor(Math.random() * naurWords.length)];
+            naur.innerText = randomWord;
+
+            if (naurClickCount == 1) {
+                yes.style.fontSize = '30px';
+            } else if (naurClickCount == 2) {
+                this.style.fontSize = '10px';
+                yes.style.fontSize = '40px';
+            } else if (naurClickCount == 3) {
+                yes.style.fontSize = '90px';
+                this.style.fontSize = '7px';
+            } else if (naurClickCount >= 4 && naurClickCount < 15) {
+                this.style.position = 'absolute';
+                this.style.left = Math.random() * (window.innerWidth - this.offsetWidth) + 'px';
+                this.style.top = Math.random() * (window.innerHeight - this.offsetHeight) + 'px';
+                if (naurClickCount >= 10) {
+                    message.innerText = 'SURE KANA DA LOVEE? :< LUOY MAN KO';
+                    message.style.position = 'absolute';
+                    message.style.left = this.style.left;
+                    message.style.top = (parseFloat(this.style.top) + 50) + 'px';
+                }
+            } else if (naurClickCount >= 15) {
+                message.innerText = 'hala nawasak ang NAUR button HAHAHAH ang yess nalang pinduta HEHE';
+                this.disabled = true;
+                this.style.color = 'gray';
+                this.style.backgroundColor = '#ddd';
+            }
+        });
+
+        // --- YES button: glowing falling hearts ---
+        yes.addEventListener('click', function() {
+            document.getElementById('question').innerText = 'YIEEEEE LOVEEYOUUU BAAABYYY MWAAMWAAPS';
+
+            for (let i = 0; i < 50; i++) {
+                let heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = Math.random() * (window.innerWidth - 60) + 'px';
+
+                let duration = (Math.random() * 4 + 3).toFixed(2);
+                let delay = (Math.random() * 2).toFixed(2);
+                heart.style.animationDuration = duration + 's';
+                heart.style.animationDelay = delay + 's';
+
+                let size = 30 + Math.random() * 50;
+                let img = document.createElement('img');
+                img.src = 'heart.png'; // <-- YOUR IMAGE
+                img.alt = 'heart';
+                img.style.width = size + 'px';
+
+                heart.appendChild(img);
+                document.body.appendChild(heart);
+
+                heart.addEventListener('animationend', () => heart.remove());
+            }
+
+            yes.style.display = 'none';
+            naur.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
